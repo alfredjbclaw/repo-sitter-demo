@@ -19,11 +19,14 @@ def fmt(seconds, long=False, max_units=None):
 
 def main(argv):
     long = "--long" in argv
+    rest = list(argv)
     max_units = None
-    if "--max-units" in argv:
-        max_units = int(argv[argv.index("--max-units") + 1])
-    args = [a for a in argv if not a.startswith("--") and not a.isdigit() or a == "-"]
-    value = sys.stdin.read().strip() if "-" in args else [a for a in argv if a.isdigit()][0]
+    if "--max-units" in rest:
+        i = rest.index("--max-units")
+        max_units = int(rest[i + 1])
+        del rest[i:i + 2]
+    args = [a for a in rest if not a.startswith("--") and not a.isdigit() or a == "-"]
+    value = sys.stdin.read().strip() if "-" in args else [a for a in rest if a.isdigit()][0]
     print(fmt(value, long=long, max_units=max_units))
 
 
